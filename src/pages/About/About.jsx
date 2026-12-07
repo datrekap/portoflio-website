@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import Appear from "../../components/Appear/Appear";
+import { revealNav } from "../../constants/navTiming";
+import useWaitForNavGrid from "../../hooks/useWaitForNavGrid";
 import PageShell from "../../components/PageShell/PageShell";
 import AboutHeroWindows from "./AboutHeroWindows";
 import AboutQuote from "./AboutQuote";
@@ -130,21 +132,36 @@ const About = () => {
   const [littleThingsCallout, setLittleThingsCallout] = useState(null);
   const [creativeCallout, setCreativeCallout] = useState(null);
   const heroCopyRef = useRef(null);
+  const pageReady = useWaitForNavGrid();
+
+  useEffect(() => {
+    if (!pageReady) return undefined;
+    revealNav();
+    return undefined;
+  }, [pageReady]);
 
   return (
-    <PageShell className="about-page">
+    <PageShell className={`about-page${pageReady ? "" : " is-grid-hold"}`}>
       <section className="about-hero" aria-label="Introduction">
         <div className="about-wide about-hero-layout">
           <div ref={heroCopyRef} className="about-hero-copy">
-            <Appear as="h1" className="about-hero-title" triggerOnMount>
+            <Appear
+              as="h1"
+              className="about-hero-title"
+              duration={0.9}
+              triggerOnMount
+              enabled={pageReady}
+            >
               ABOUT ME
             </Appear>
             <Appear
               as="div"
               className="about-bio"
-              delay={0.08}
+              delay={0.07}
+              duration={1.05}
               start="top 92%"
               triggerOnMount
+              enabled={pageReady}
             >
               <p>
                 My creative path began as an undergraduate exploring animation,
@@ -201,14 +218,14 @@ const About = () => {
           <AboutHeroWindows copyRef={heroCopyRef} />
         </div>
       </section>
-      <AboutQuote />
+      <AboutQuote enabled={pageReady} />
 
       <section
         className="about-experience"
         aria-labelledby="about-experience-title"
       >
         <div className="about-wide">
-          <Appear as="h2" id="about-experience-title" className="about-section-title">
+          <Appear as="h2" id="about-experience-title" className="about-section-title" enabled={pageReady}>
             PROFESSIONAL EXPERIENCE
           </Appear>
           <ul className="about-experience-list">
@@ -218,6 +235,7 @@ const About = () => {
                 key={item.id}
                 className="about-experience-item"
                 delay={index * 0.06}
+                enabled={pageReady}
               >
                 <div className="about-experience-copy">
                   <a
@@ -246,10 +264,11 @@ const About = () => {
             as="h2"
             id="about-little-things-title"
             className="about-section-title"
+            enabled={pageReady}
           >
             ENJOYING THE LITTLE THINGS
           </Appear>
-          <Appear as="p" className="about-little-things-copy" delay={0.08}>
+          <Appear as="p" className="about-little-things-copy" delay={0.08} enabled={pageReady}>
             When I am not designing or researching, I like to watch movies, play
             basketball, explore new food spots, appreciate art, and definitely
             dance! I also have a soft spot for photography and{" "}
@@ -279,12 +298,12 @@ const About = () => {
           </Appear>
         </div>
 
-        <Appear>
+        <Appear enabled={pageReady}>
           <AboutPhotoStrip />
         </Appear>
       </section>
 
-      <Appear as="p" className="about-thanks">
+      <Appear as="p" className="about-thanks" enabled={pageReady}>
         THANKS FOR VISITING!
       </Appear>
     </PageShell>

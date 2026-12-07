@@ -16,6 +16,14 @@ const PAGE_META = {
     title: DEFAULT_TITLE,
     description: DEFAULT_DESCRIPTION,
   },
+  "/next": {
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
+  },
+  "/home-backup": {
+    title: DEFAULT_TITLE,
+    description: DEFAULT_DESCRIPTION,
+  },
   "/work": {
     title: "Work | Daksh Kapoor",
     description:

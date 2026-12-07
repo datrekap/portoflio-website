@@ -7,10 +7,12 @@ import { WorkVideoTransitionProvider } from "./context/WorkVideoTransitionContex
 import WorkVideoTransitionOverlay from "./components/WorkVideoTransition/WorkVideoTransitionOverlay";
 import WorkVideoTransitionLenisBridge from "./components/WorkVideoTransition/WorkVideoTransitionLenisBridge";
 import Nav from "./components/Nav/Nav";
+import NavGridIntro from "./components/NavGridIntro/NavGridIntro";
 import ScrollToTop from "./components/ScrollToTop";
 import DocumentMeta from "./components/DocumentMeta";
 import BackToTop from "./components/BackToTop/BackToTop";
 import Home from "./pages/Home/Home";
+import HomeNext from "./pages/HomeNext/HomeNext";
 import Work from "./pages/Work/Work";
 import Play from "./pages/Play/Play";
 import About from "./pages/About/About";
@@ -51,6 +53,24 @@ const LenisScrollTriggerIntegration = () => {
   return null;
 };
 
+function SiteChrome() {
+  return (
+    <>
+      <div
+        className="fixed top-0 left-0 w-full"
+        style={{
+          zIndex: 100,
+          pointerEvents: "none",
+        }}
+      >
+        <Nav />
+      </div>
+      <NavGridIntro />
+      <BackToTop />
+    </>
+  );
+}
+
 function App() {
   return (
     <ReactLenis
@@ -72,20 +92,13 @@ function App() {
           <WorkVideoTransitionLenisBridge />
           <DocumentMeta />
           <ScrollToTop />
-          <BackToTop />
           <WorkVideoTransitionOverlay />
+          <SiteChrome />
           <div className="app min-h-screen relative">
-          <div
-            className="fixed top-0 left-0 w-full"
-            style={{
-              zIndex: 100,
-              pointerEvents: "none",
-            }}
-          >
-            <Nav />
-          </div>
           <Routes>
-            <Route path="/" element={<Home />} />
+            <Route path="/" element={<HomeNext />} />
+            <Route path="/next" element={<Navigate to="/" replace />} />
+            <Route path="/home-backup" element={<Home />} />
             <Route path="/google-creative" element={<Home />} />
             <Route path="/work" element={<Work />} />
             <Route path="/play" element={<Play />} />

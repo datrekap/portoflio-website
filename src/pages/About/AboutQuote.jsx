@@ -71,7 +71,7 @@ function AboutQuoteWalker({ danceIndex }) {
   );
 }
 
-export default function AboutQuote() {
+export default function AboutQuote({ enabled = true }) {
   const [index, setIndex] = useState(0);
   const [danceIndex, setDanceIndex] = useState(0);
   const quote = ABOUT_QUOTES[index];
@@ -90,7 +90,9 @@ export default function AboutQuote() {
             as="blockquote"
             className="about-quote-copy"
             delay={0.08}
+            duration={1.05}
             triggerOnMount
+            enabled={enabled}
           >
             <p className="about-quote-text">&ldquo;{quote.text}&rdquo;</p>
             <footer className="about-quote-cite">-- {quote.cite}</footer>
@@ -98,7 +100,7 @@ export default function AboutQuote() {
         </div>
         <div className="about-quote-ground" aria-hidden="true" />
       </div>
-      <Appear className="about-quote-next" delay={0.16} triggerOnMount>
+      <Appear className="about-quote-next" delay={0.16} duration={1} triggerOnMount enabled={enabled}>
         <CaseStudyButton type="button" onClick={onAnother}>
           Another One
         </CaseStudyButton>

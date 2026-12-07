@@ -42,6 +42,7 @@ const Appear = forwardRef(function Appear(
     start,
     y,
     triggerOnMount = false,
+    enabled = true,
     children,
     ...rest
   },
@@ -55,6 +56,7 @@ const Appear = forwardRef(function Appear(
     start,
     y,
     triggerOnMount,
+    enabled,
   });
 
   const appearClassName = joinClassNames("cs-appear", className);

@@ -46,7 +46,7 @@ export const workProjects = [
     id: "trojanstep",
     title: "TrojanStep: Dance as a Game",
     role: "Design engineer & researcher",
-    category: "research",
+    category: "engineering",
     summary:
       "Gamifying dance to remove the barriers of anxiety relating to body expression and movement",
     image: "public/work/TrojanStep/Thumbnail.webp",
@@ -60,6 +60,7 @@ export const workProjects = [
     title: "SoundClouds",
     role: "Design engineer & researcher",
     category: "research",
+    categories: ["engineering", "research"],
     summary:
       "Discovering how people make sense of ambient AI through play.",
     image: "public/work/SoundClouds/Thumbnail.webp",

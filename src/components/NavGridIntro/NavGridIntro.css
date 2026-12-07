@@ -1,0 +1,61 @@
+.nav-grid-intro {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+}
+
+.nav-grid-intro.is-on {
+  visibility: visible;
+}
+
+/* About and Video: lines sit behind the page copy, the way the home hero does. */
+html.is-nav-grid-under {
+  background: #f3f3f3;
+}
+
+html.is-nav-grid-under .nav-grid-intro {
+  z-index: 1;
+}
+
+html.is-nav-grid-under .app {
+  position: relative;
+  z-index: 2;
+  background-color: transparent;
+}
+
+html.is-nav-grid-under .page-shell,
+html.is-nav-grid-under .page-shell__sheet,
+html.is-nav-grid-under .about-page,
+html.is-nav-grid-under .about-hero,
+html.is-nav-grid-under .motion-page {
+  background-color: transparent;
+}
+
+/* The page sheet is transparent during the intro, which would reveal the fixed footer. */
+html.is-nav-grid-under .footer {
+  visibility: hidden;
+}
+
+.nav-grid-line {
+  position: absolute;
+  background: #333333;
+  pointer-events: none;
+  transform-origin: 50% 50%;
+  will-change: transform;
+}
+
+.nav-grid-line--v {
+  top: 0;
+  width: var(--site-grid-line-width);
+  height: 100%;
+}
+
+.nav-grid-line--h {
+  left: 0;
+  width: 100%;
+  height: var(--site-grid-line-width);
+}

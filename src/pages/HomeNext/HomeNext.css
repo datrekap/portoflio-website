@@ -1,0 +1,304 @@
+.home-next {
+  background: #f3f3f3;
+}
+
+.hn-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 90;
+  background: #f3f3f3;
+  border-bottom: 1px solid #e6e6e6;
+  font-family: var(--font-text);
+  pointer-events: none;
+  opacity: 0;
+  transform: translateY(-110%);
+}
+
+.hn-nav.is-revealed {
+  pointer-events: auto;
+  opacity: 1;
+  transform: none;
+}
+
+.hn-nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 4.35rem;
+  padding-top: var(--safe-top);
+}
+
+.hn-nav-link {
+  color: #333333;
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  line-height: 1;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.hn-nav-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 0;
+}
+
+.hn-nav-logo img {
+  display: block;
+  height: 18px;
+  width: auto;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hn-nav-link:hover {
+    color: #ff5500;
+  }
+
+  .hn-nav-logo:hover img {
+    transform: scale(0.92);
+  }
+}
+
+.hn-nav-logo img {
+  transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.hn-nav-link:focus-visible,
+.hn-nav-logo:focus-visible {
+  outline: 2px solid #ff5500;
+  outline-offset: 6px;
+}
+
+.hn-hero {
+  --hn-stage-pad: 12px;
+  --hn-stage-extra: 10px;
+  position: relative;
+  z-index: 3;
+  padding-top: calc(4.35rem + var(--safe-top));
+  background: transparent;
+  overflow: visible;
+}
+
+.hn-hero.is-grid-rest {
+  z-index: 0;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.hn-grid-clip {
+  position: fixed;
+  z-index: 0;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.hn-hero.is-grid-rest .hn-grid-clip {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: calc(var(--hn-stage-pad) + var(--hn-stage-extra));
+  left: 0;
+}
+
+.home-next .hn-hero .home-grid-overlay {
+  /* Extra grid above the clip so the downward parallax stays filled.
+     The clip, not this box, is what stops the lines at the floor. */
+  top: -42vh;
+  right: 0;
+  bottom: auto;
+  left: 0;
+  width: 100%;
+  height: calc(100% + 42vh);
+  overflow: hidden;
+}
+
+.home-next .home-bio {
+  font-size: clamp(1.15rem, 1.5vw, 1.4rem);
+}
+
+.home-next .home-selected-work,
+.home-next .home-publications {
+  position: relative;
+  z-index: 1;
+  background: #f3f3f3;
+}
+
+.hn-copy {
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  padding-top: clamp(2.4rem, 6vh, 4.2rem);
+}
+
+.hn-copy-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) max-content;
+  align-items: center;
+  column-gap: clamp(1.5rem, 4vw, 4rem);
+}
+
+.hn-copy-main {
+  min-width: 0;
+}
+
+.home-next .hn-copy-main .home-hero-line-inner {
+  max-width: 100%;
+}
+
+.home-next .hn-copy-row .home-role-line {
+  width: max-content;
+  max-width: 100%;
+  margin: 0;
+  text-align: right;
+}
+
+.home-next .hn-copy-row .home-role-line .home-bio-line-inner {
+  white-space: nowrap;
+}
+
+.hn-copy.is-intro-done .home-role-line .home-bio-line {
+  overflow: visible;
+}
+
+.hn-stage {
+  --hn-walker: clamp(12rem, 16vw, 16.5rem);
+  --hn-slot-h: calc(var(--hn-walker) * 264 / 210);
+  /* Clearance under the wave so the next section cannot crop it. */
+  --hn-ground-h: 7px;
+  --hn-stage-pad: 12px;
+  --hn-stage-extra: 10px;
+  --hn-figure-drop: 4px;
+  --hn-lift: clamp(1.5rem, 4.2vh, 3rem);
+  --home-ground-x: 0px;
+  --home-ground-left: 0px;
+  --home-ground-right: 0px;
+  --home-ground-rise: 0px;
+  position: relative;
+  z-index: 5;
+  height: calc(var(--hn-slot-h) + var(--hn-stage-pad) + var(--hn-ground-h) + var(--hn-stage-extra));
+  margin-top: calc(clamp(0.5rem, 2vh, 1.25rem) - var(--hn-lift));
+  overflow: visible;
+}
+
+.hn-skyline {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: calc(var(--hn-stage-pad) + var(--hn-ground-h) * 0.4 + var(--hn-stage-extra));
+  z-index: 1;
+  height: calc(100% - var(--hn-stage-pad) - var(--hn-ground-h) * 0.4 - var(--hn-stage-extra));
+  pointer-events: none;
+  opacity: 0;
+}
+
+.hn-skyline::before,
+.hn-skyline::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-repeat: repeat-x;
+  background-position: var(--hn-skyline-x, 0px) bottom;
+  background-size: auto 100%;
+}
+
+/* Opaque page color in the building shapes, so the grid cannot show through them. */
+.hn-skyline::before {
+  z-index: 0;
+  background-color: #f3f3f3;
+  -webkit-mask-image: url("/play/background-mask.png");
+  mask-image: url("/play/background-mask.png");
+  -webkit-mask-repeat: repeat-x;
+  mask-repeat: repeat-x;
+  -webkit-mask-position: var(--hn-skyline-x, 0px) bottom;
+  mask-position: var(--hn-skyline-x, 0px) bottom;
+  -webkit-mask-size: auto 100%;
+  mask-size: auto 100%;
+}
+
+.hn-skyline::after {
+  z-index: 1;
+  background-image: url("/play/background.png");
+}
+
+.home-next .home-hero-scene {
+  z-index: 1;
+  overflow: visible;
+}
+
+.home-next .home-hero-apron {
+  display: none;
+}
+
+.home-next .home-hero-floor {
+  overflow: visible;
+}
+
+.home-next .home-hero-ground {
+  left: 0;
+  width: 100%;
+  height: var(--hn-ground-h);
+  bottom: calc(var(--hn-stage-pad) + var(--hn-stage-extra));
+  transform: none;
+}
+
+.home-next .home-hero-walker-slot {
+  left: 0;
+  right: 0;
+  /* Feet meet the middle of the wave. Artboard padding under the feet is ~3% of the slot. */
+  bottom: calc(var(--hn-stage-pad) + var(--hn-ground-h) / 2 - var(--hn-slot-h) * 0.0302 + var(--hn-stage-extra) - var(--hn-figure-drop));
+  z-index: 6;
+  width: var(--hn-walker);
+  margin-inline: auto;
+  transform: none;
+}
+
+.home-next .home-hero-caption-anchor,
+.home-next .home-hero-caption {
+  overflow: visible;
+}
+
+.home-next .home-hero-caption-anchor {
+  z-index: 8;
+}
+
+@media (max-width: 860px) {
+  .hn-copy {
+    padding-top: clamp(1.6rem, 4vh, 2.4rem);
+  }
+
+  .hn-copy-row {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: clamp(1.1rem, 3vw, 1.6rem);
+  }
+}
+
+@media (max-width: 700px) {
+  .hn-stage {
+    --hn-walker: clamp(11rem, 46vw, 14rem);
+    --hn-lift: 1.15rem;
+  }
+}
+
+@media (max-width: 520px) {
+  .hn-nav-link {
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+  }
+
+  .hn-nav-logo img {
+    height: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hn-nav-logo img {
+    transition: none;
+  }
+}

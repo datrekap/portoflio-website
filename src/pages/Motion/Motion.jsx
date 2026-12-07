@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { gsap } from "gsap";
 import PageShell from "../../components/PageShell/PageShell";
 import { revealNav } from "../../constants/navTiming";
+import useWaitForNavGrid from "../../hooks/useWaitForNavGrid";
 import { MOTION_INTRO, MOTION_PROJECTS } from "../../data/motionWork";
 import MotionProjectCard from "./MotionProjectCard";
 import MotionVideoOverlay from "./MotionVideoOverlay";
@@ -18,6 +19,7 @@ const Motion = () => {
   const introCtaRef = useRef(null);
   const galleryRef = useRef(null);
   const timelineRef = useRef(null);
+  const contentReady = useWaitForNavGrid();
 
   const onOpen = useCallback((project) => {
     document
@@ -42,11 +44,19 @@ const Motion = () => {
 
     const cards = galleryRef.current?.querySelectorAll(".motion-work-card") ?? [];
 
+    if (!contentReady) {
+      gsap.set(titleWrapperRef.current, { opacity: 0, y: "100%" });
+      if (subtitleRef.current) gsap.set(subtitleRef.current, { opacity: 0, y: 30 });
+      if (introCtaRef.current) gsap.set(introCtaRef.current, { opacity: 0, y: 30 });
+      if (cards.length) gsap.set(cards, { opacity: 0, y: 30 });
+      return undefined;
+    }
+
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       gsap.set(titleWrapperRef.current, { opacity: 1, y: "0%" });
       if (subtitleRef.current) gsap.set(subtitleRef.current, { opacity: 1, y: 0 });
       if (introCtaRef.current) gsap.set(introCtaRef.current, { opacity: 1, y: 0 });
-      if (cards.length) gsap.set(cards, { opacity: 1 });
+      if (cards.length) gsap.set(cards, { opacity: 1, y: 0 });
       revealNav();
       return undefined;
     }
@@ -59,33 +69,37 @@ const Motion = () => {
     if (subtitleRef.current) {
       gsap.set(subtitleRef.current, {
         opacity: 0,
-        y: 24,
+        y: 30,
       });
     }
 
     if (introCtaRef.current) {
       gsap.set(introCtaRef.current, {
         opacity: 0,
-        y: 16,
+        y: 30,
       });
     }
 
     if (cards.length) {
-      gsap.set(cards, { opacity: 0 });
+      gsap.set(cards, { opacity: 0, y: 30 });
     }
 
     const frame = requestAnimationFrame(() => {
       timelineRef.current = gsap.timeline({
-        defaults: { ease: "power2.out" },
+        defaults: { ease: "power3.out" },
         onComplete: revealNav,
       });
 
-      timelineRef.current.to(titleWrapperRef.current, {
-        opacity: 1,
-        y: "0%",
-        duration: 1.5,
-        ease: "power2.out",
-      });
+      timelineRef.current.to(
+        titleWrapperRef.current,
+        {
+          opacity: 1,
+          y: "0%",
+          duration: 0.9,
+          ease: "back.out(1.8)",
+        },
+        0.05,
+      );
 
       if (subtitleRef.current) {
         timelineRef.current.to(
@@ -93,9 +107,9 @@ const Motion = () => {
           {
             opacity: 1,
             y: 0,
-            duration: 1,
+            duration: 1.05,
           },
-          "-=1.1",
+          0.12,
         );
       }
 
@@ -105,9 +119,10 @@ const Motion = () => {
           {
             opacity: 1,
             y: 0,
-            duration: 0.9,
+            duration: 1.05,
+            ease: "back.out(1.8)",
           },
-          "-=0.85",
+          0.08,
         );
       }
 
@@ -116,11 +131,12 @@ const Motion = () => {
           cards,
           {
             opacity: 1,
+            y: 0,
             stagger: { each: 0.08, from: "start" },
-            duration: 1.2,
+            duration: 1,
             ease: "power2.out",
           },
-          "-=0.75",
+          0.12,
         );
       }
     });
@@ -130,7 +146,7 @@ const Motion = () => {
       timelineRef.current?.kill();
       timelineRef.current = null;
     };
-  }, []);
+  }, [contentReady]);
 
   return (
     <PageShell className="motion-page">

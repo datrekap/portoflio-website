@@ -26,6 +26,7 @@ export default function useRiseUpOnScroll(ref, options = {}) {
     duration = 1,
     y = 30,
     triggerOnMount = false,
+    enabled = true,
   } = options;
   const runWhenSettled = useTransitionGate();
 
@@ -42,6 +43,8 @@ export default function useRiseUpOnScroll(ref, options = {}) {
     let timeoutId = null;
 
     gsap.set(el, { opacity: 0, y: reducedMotion ? 0 : y });
+
+    if (!enabled) return undefined;
 
     const rise = () => {
       tween = gsap.to(el, {
@@ -64,7 +67,7 @@ export default function useRiseUpOnScroll(ref, options = {}) {
           opacity: 1,
           y: 0,
           duration,
-          delay: 0.15 + delay,
+          delay: 0.05 + delay,
           ease: "power2.out",
         });
         return;
@@ -89,5 +92,5 @@ export default function useRiseUpOnScroll(ref, options = {}) {
       if (scrollTrigger) scrollTrigger.kill();
       if (tween) tween.kill();
     };
-  }, [ref, start, delay, duration, y, triggerOnMount, runWhenSettled]);
+  }, [ref, start, delay, duration, y, triggerOnMount, enabled, runWhenSettled]);
 }

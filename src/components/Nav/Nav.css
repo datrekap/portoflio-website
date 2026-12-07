@@ -9,17 +9,19 @@
 }
 
 .site-nav {
-  background: rgba(250, 250, 250, 0.7);
-  backdrop-filter: blur(4px);
-  -webkit-backdrop-filter: blur(4px);
-  border: 1px solid rgba(15, 15, 15, 0.12);
+  background: rgba(243, 243, 243, 0.25);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 0;
+  border-bottom: 1px solid #e6e6e6;
   border-radius: 0;
   box-shadow: none !important;
-  width: fit-content;
-  max-width: calc(100% - 2rem);
-  margin: 1rem auto 0;
-  padding: 0 1rem;
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
   box-sizing: border-box;
+  font-family: var(--font-text);
   pointer-events: none;
   /* Hidden until the page intro finishes; GSAP reveals it last. */
   opacity: 0;
@@ -27,8 +29,8 @@
 }
 
 .site-nav > .page-content-shell {
-  padding-left: 1.25rem;
-  padding-right: 1.25rem;
+  padding-left: var(--page-gutter-x);
+  padding-right: var(--page-gutter-x);
 }
 
 .nav-bar-row {
@@ -264,14 +266,14 @@
   }
 
   .site-nav {
-    max-width: calc(100% - 1rem);
-    margin: 0.5rem 0.5rem 0 auto;
-    padding: 0 0.5rem;
+    max-width: none;
+    margin: 0;
+    padding: 0;
   }
 
   .site-nav > .page-content-shell {
-    padding-left: 0.75rem;
-    padding-right: 0.75rem;
+    padding-left: var(--page-gutter-x);
+    padding-right: var(--page-gutter-x);
   }
 
   .site-nav > .page-content-shell > .nav-bar-row {
@@ -536,5 +538,71 @@ body.mobile-menu-open {
   .mobile-menu-popover .mobile-menu-link.mobile-menu-link-active::before {
     content: none !important;
     display: none !important;
+  }
+}
+
+.site-nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 4.35rem;
+  padding-top: var(--safe-top);
+}
+
+.site-nav-link {
+  color: #333333;
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  line-height: 1;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.site-nav-logo {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 0;
+}
+
+.site-nav-logo img {
+  display: block;
+  height: 18px;
+  width: auto;
+  transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .site-nav-link:hover {
+    color: #ff5500;
+  }
+
+  .site-nav-logo:hover img {
+    transform: scale(0.92);
+  }
+}
+
+.site-nav-link:focus-visible,
+.site-nav-logo:focus-visible {
+  outline: 2px solid #ff5500;
+  outline-offset: 6px;
+}
+
+@media (max-width: 520px) {
+  .site-nav-link {
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+  }
+
+  .site-nav-logo img {
+    height: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-nav-logo img {
+    transition: none;
   }
 }

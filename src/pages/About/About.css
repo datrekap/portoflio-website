@@ -7,7 +7,7 @@
   --about-line-ease: cubic-bezier(0.4, 0, 0.2, 1);
   min-height: 100vh;
   width: 100%;
-  background: #ffffff;
+  background: #f3f3f3;
   color: var(--about-ink);
   overflow-x: hidden;
 }
@@ -58,7 +58,7 @@
 .about-hero {
   position: relative;
   overflow: hidden;
-  background: #ffffff;
+  background: #f3f3f3;
   color: var(--about-ink);
   padding: clamp(6.25rem, 11vw, 8.5rem) 0 clamp(3rem, 6vw, 5rem);
   min-height: min(100svh, 56rem);
@@ -154,10 +154,15 @@
   }
 }
 
+.about-page.is-grid-hold .about-hero-stage {
+  opacity: 0;
+}
+
 .about-hero-stage {
   position: absolute;
   inset: 0;
   pointer-events: none;
+  transition: opacity 1.05s cubic-bezier(0.16, 1, 0.3, 1) 0.08s;
 }
 
 .about-hero-window {
@@ -1009,7 +1014,7 @@
     width: min(62%, 20rem);
     margin: 0 auto 0 0;
     padding: 0.35rem 0.45rem 0.35rem 0;
-    background: #ffffff;
+    background: transparent;
   }
 
   .about-hero-title {
